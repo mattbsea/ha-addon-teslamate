@@ -38,7 +38,7 @@ How it works:
 - The Grafana dashboards imported are those of the version being started (with `grafana_import_dashboards` enabled). Newer dashboards may need a newer Grafana.
 - If the version does not exist, cannot be downloaded or does not run on this add-on, the log says why and the add-on starts another one: the version that ran last, otherwise the newest one it already has. Check the log after changing the version.
 - A TeslaMate release built on a newer operating system than this add-on is refused; update the add-on to use it. Versions older than `2.0.0` are untested.
-- The saved value stays when the add-on is updated, even if you never changed it. After an add-on update that ships a newer TeslaMate, you stay on the old version until you change this option.
+- Once your options have been saved, this value is kept when the add-on is updated, even if you never changed it: you stay on that version until you change the option. Saving the configuration does this, as does the first start of a new installation that generates an `encryption_key`.
 
 #### Database Options
 
