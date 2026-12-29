@@ -6,6 +6,7 @@
 # 2. Adds the alexbelgium addon repository (for PostgreSQL)
 # 3. Installs and starts PostgreSQL 17
 # 4. Installs, configures, and starts the local addon
+# 5. Switches it to the latest TeslaMate version
 #
 # Usage: bash .devcontainer/setup-ha.sh
 #        DEBUG=1 bash .devcontainer/setup-ha.sh   # verbose output + error details
@@ -472,6 +473,33 @@ wait_for_addon_ready() {
   err "${ADDON_NAME} did not become ready in time (never saw '${ADDON_READY_LOG}' in logs)"
 }
 
+# --- Step 6: Run a downloaded TeslaMate version ---
+
+run_latest_version() {
+    local info latest options_json attempt=0
+
+    latest=$(curl -sf "https://hub.docker.com/v2/repositories/teslamate/teslamate/tags?page_size=100" |
+        jq -r '.results[].name' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+
+    log "Switching ${ADDON_NAME} to the latest TeslaMate (${latest})..."
+    info=$(supervisor_api GET "/addons/${ADDON_SLUG}/info")
+    options_json=$(jq -c '{options: (.data.options + {teslamate_version: "latest"})}' <<< "$info")
+    supervisor_api_with_body POST "/addons/${ADDON_SLUG}/options" "${options_json}" > /dev/null
+    supervisor_api POST "/addons/${ADDON_SLUG}/restart" > /dev/null
+
+    while [ "$attempt" -lt 120 ]; do
+        if supervisor_api GET "/addons/${ADDON_SLUG}/logs" | grep -F "Starting TeslaMate ${latest}..." > /dev/null; then
+            wait_for_addon_ready
+            ok "TeslaMate ${latest} is running"
+            return 0
+        fi
+        sleep 5
+        attempt=$((attempt + 1))
+    done
+    dump_addon_logs "${ADDON_SLUG}"
+    err "TeslaMate ${latest} did not start"
+}
+
 # --- Main ---
 
 main() {
@@ -486,6 +514,7 @@ main() {
   configure_and_start_postgres "$POSTGRES_SLUG"
   install_addon
   configure_and_start_addon "$POSTGRES_SLUG"
+  run_latest_version
 
   echo ""
   ok "Setup complete!"

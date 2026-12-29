@@ -8,6 +8,7 @@ on:
       - config.json
       - Dockerfile
       - rootfs/**
+      - tests/**
   pull_request:
     branches:
       - main
@@ -15,6 +16,7 @@ on:
       - config.json
       - Dockerfile
       - rootfs/**
+      - tests/**
 
 jobs:
   init:
@@ -66,6 +68,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Lint shell scripts
+        run: shellcheck --severity=warning --shell=bash rootfs/teslamate-version.sh tests/e2e.sh
+
       - name: Build add-on
         uses: home-assistant/builder/actions/build-image@4de35182ce1e329181bffcbcc84d33db5e2c7e10 # 2026.06.0
         with:
@@ -80,3 +85,6 @@ jobs:
       - name: Image labels
         run: |
           docker inspect ${{ matrix.image }}:test --format='{{json .Config.Labels}}' | jq
+
+      - name: End-to-end test
+        run: bash tests/e2e.sh ${{ matrix.image }}:test
