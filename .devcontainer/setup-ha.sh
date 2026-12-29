@@ -479,7 +479,8 @@ wait_for_addon_ready() {
 run_latest_version() {
     local info latest options_json attempt=0
 
-    latest=$(curl -sf "https://api.github.com/repos/teslamate-org/teslamate/releases/latest" | jq -r '.tag_name | ltrimstr("v")')
+    latest=$(curl -sf "https://hub.docker.com/v2/repositories/teslamate/teslamate/tags?page_size=100" |
+        jq -r '.results[].name' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
 
     log "Switching ${ADDON_NAME} to the latest TeslaMate (${latest})..."
     info=$(supervisor_api GET "/addons/${ADDON_SLUG}/info")
