@@ -20,6 +20,7 @@
     "4000/tcp": "Web interface (not required for Home Assistant ingress)"
   },
   "options": {
+    "teslamate_version": "4.5.0",
     "database_user": null,
     "database_pass": null,
     "database_name": "teslamate",
@@ -47,6 +48,7 @@
     "env_vars": []
   },
   "schema": {
+    "teslamate_version": "match(^(latest|[0-9]+\\.[0-9]+\\.[0-9]+)$)?",
     "database_user": "str",
     "database_pass": "password",
     "database_name": "str",

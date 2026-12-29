@@ -22,6 +22,24 @@ You will also need to configure TeslaMate (see "TeslaMate Configuration" below) 
 
 Remember to restart the add-on when the configuration is changed.
 
+#### TeslaMate Version
+
+- `teslamate_version`: An exact TeslaMate version, such as `4.6.0`, or `latest`. Default: the version the add-on ships with.
+
+  Available versions are listed on the [TeslaMate releases page](https://github.com/teslamate-org/teslamate/releases). Write them without the leading `v`.
+
+> [!WARNING]
+> **A newer TeslaMate migrates your database.** Back up the database before moving to a newer version ([how to][teslamate-backup]). Going back to an older version afterwards may not work; restore the backup instead. With `latest`, this happens on its own the first time the add-on starts after a release, including after a reboot of Home Assistant, so back up regularly or pin a version.
+
+How it works:
+
+- The version the add-on ships with is built in. Any other version is downloaded from the official `teslamate/teslamate` and `teslamate/grafana` images on Docker Hub the first time it is used, and kept in the add-on's data folder. The version in use and the one before it are kept.
+- `latest` is looked up on each start of the add-on. TeslaMate is not updated while it is running.
+- The Grafana dashboards imported are those of the version being started (with `grafana_import_dashboards` enabled). Newer dashboards may need a newer Grafana.
+- If the version does not exist, cannot be downloaded or does not run on this add-on, the log says why and the add-on starts another one: the version that ran last, otherwise the newest one it already has. Check the log after changing the version.
+- A TeslaMate release built on a newer operating system than this add-on is refused; update the add-on to use it. Versions older than `2.0.0` are untested.
+- Once your options have been saved, this value is kept when the add-on is updated, even if you never changed it: you stay on that version until you change the option. Saving the configuration does this, as does the first start of a new installation that generates an `encryption_key`.
+
 #### Database Options
 
 - `database_user`: The username used to connect to your PostgreSQL server.

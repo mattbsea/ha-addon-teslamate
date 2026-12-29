@@ -5,6 +5,7 @@ FROM teslamate/grafana:${teslamate_version} AS grafana
 
 FROM teslamate/teslamate:${teslamate_version}
 
+ARG teslamate_version
 ARG BUILD_ARCH
 ARG BASHIO_VERSION=0.16.2
 ARG S6_OVERLAY_VERSION=3.1.6.2
@@ -15,7 +16,8 @@ ENV \
     S6_BEHAVIOUR_IF_STAGE2_FAILS=2 \
     S6_CMD_WAIT_FOR_SERVICES=1 \
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0 \
-    S6_SERVICES_GRACETIME=0
+    S6_SERVICES_GRACETIME=0 \
+    TESLAMATE_BUNDLED_VERSION="${teslamate_version}"
 
 USER root
 
@@ -26,6 +28,7 @@ RUN \
         ca-certificates \
         curl \
         jq \
+        netcat-openbsd \
         nginx \
         postgresql-client \
         tzdata \

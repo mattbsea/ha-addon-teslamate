@@ -99,6 +99,11 @@ else
   exit 1
 fi
 
+# Pick the TeslaMate release to run, downloading it if needed
+source /teslamate-version.sh
+teslamate_select "$(bashio::config 'teslamate_version')"
+export TESLAMATE_DASHBOARDS
+
 # Import dashboards
 if bashio::config.true 'grafana_import_dashboards'; then
     bashio::log.info "Importing Grafana dashboards..."
@@ -126,7 +131,7 @@ if [ "$(ulimit -Hn)" -gt 524288 ]; then
     ulimit -n 524288
 fi
 
-bashio::log.info "Starting TeslaMate..."
+bashio::log.info "Starting TeslaMate ${TESLAMATE_VERSION}..."
 
-cd /opt/app
-exec $(/usr/bin/env sh) /entrypoint.sh bin/teslamate start
+cd "$TESLAMATE_APP_DIR"
+exec "$TESLAMATE_ENTRYPOINT" bin/teslamate start
