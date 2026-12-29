@@ -5,6 +5,7 @@ FROM teslamate/grafana:${teslamate_version} AS grafana
 
 FROM teslamate/teslamate:${teslamate_version}
 
+ARG teslamate_version
 ARG BUILD_ARCH
 ARG BASHIO_VERSION=0.16.2
 ARG S6_OVERLAY_VERSION=3.1.6.2
@@ -15,7 +16,8 @@ ENV \
     S6_BEHAVIOUR_IF_STAGE2_FAILS=2 \
     S6_CMD_WAIT_FOR_SERVICES=1 \
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0 \
-    S6_SERVICES_GRACETIME=0
+    S6_SERVICES_GRACETIME=0 \
+    TESLAMATE_BUNDLED_VERSION="${teslamate_version}"
 
 USER root
 
@@ -26,6 +28,7 @@ RUN \
         ca-certificates \
         curl \
         jq \
+        netcat-openbsd \
         nginx \
         postgresql-client \
         tzdata \
@@ -48,12 +51,12 @@ COPY --from=grafana /dashboards /dashboards
 COPY --from=grafana /dashboards_internal /dashboards
 
 LABEL \
-    maintainer="Colin Seymour (https://github.com/lildude)" \
+    maintainer="mattbsea (https://github.com/mattbsea)" \
     org.opencontainers.image.authors="Colin Seymour (https://github.com/lildude)" \
     org.opencontainers.image.description="A self-hosted data logger for your Tesla." \
-    org.opencontainers.image.documentation="https://github.com/lildude/ha-addon-teslamate/blob/main/DOCS.md" \
+    org.opencontainers.image.documentation="https://github.com/mattbsea/ha-addon-teslamate/blob/main/DOCS.md" \
     org.opencontainers.image.licenses="MIT" \
-    org.opencontainers.image.source="https://github.com/lildude/ha-addon-teslamate/" \
+    org.opencontainers.image.source="https://github.com/mattbsea/ha-addon-teslamate/" \
     org.opencontainers.image.title="Home Assistant Add-on: TeslaMate"
 
 # S6-Overlay

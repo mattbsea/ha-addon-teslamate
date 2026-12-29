@@ -1,4 +1,10 @@
 configuration:
+  teslamate_version:
+    name: TeslaMate Version
+    description: >-
+      An exact version such as 4.6.0, or "latest" to use the newest release at
+      every start. Back up your database before moving to a newer version.
+      Available versions: https://github.com/teslamate-org/teslamate/releases
   database_user:
     name: Database Username
     description: The username used to connect to your PostgreSQL server.

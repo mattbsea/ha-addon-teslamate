@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - config.json
+      - repository.yaml
+      - translations/**
       - Dockerfile
       - rootfs/**
       - .devcontainer/**
@@ -14,6 +16,8 @@ on:
       - main
     paths:
       - config.json
+      - repository.yaml
+      - translations/**
       - Dockerfile
       - rootfs/**
       - .devcontainer/**
@@ -37,6 +41,9 @@ jobs:
       - name: Run integration test in devcontainer
         uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
         with:
+          # Also install the add-on from this branch's repository URL
+          env: |
+            REPOSITORY_URL=https://github.com/${{ github.event.pull_request.head.repo.full_name || github.repository }}#${{ github.head_ref || github.ref_name }}
           runCmd: bash .devcontainer/run-integration-test.sh stable
 
   # Early warning for Home Assistant changes that have not reached stable yet.
