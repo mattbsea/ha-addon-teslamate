@@ -1,9 +1,9 @@
 {
-  "name": "TeslaMate",
-  "version": "dev",
+  "name": "TeslaMate (version pin)",
+  "version": "2.11.0",
   "slug": "teslamate",
   "description": "A self-hosted data logger for your Tesla.",
-  "url": "https://github.com/lildude/ha-addon-teslamate",
+  "url": "https://github.com/mattbsea/ha-addon-teslamate",
   "arch": [
     "aarch64",
     "amd64"
@@ -20,6 +20,7 @@
     "4000/tcp": "Web interface (not required for Home Assistant ingress)"
   },
   "options": {
+    "teslamate_version": "4.5.0",
     "database_user": null,
     "database_pass": null,
     "database_name": "teslamate",
@@ -47,6 +48,7 @@
     "env_vars": []
   },
   "schema": {
+    "teslamate_version": "match(^(latest|[0-9]+\\.[0-9]+\\.[0-9]+)$)?",
     "database_user": "str",
     "database_pass": "password",
     "database_name": "str",
@@ -80,6 +82,5 @@
   },
   "map": [
     "share:rw"
-  ],
-  "image": "ghcr.io/lildude/ha-addon-teslamate-{arch}"
+  ]
 }

@@ -22,6 +22,24 @@ You will also need to configure TeslaMate (see "TeslaMate Configuration" below) 
 
 Remember to restart the add-on when the configuration is changed.
 
+#### TeslaMate Version
+
+- `teslamate_version`: An exact TeslaMate version, such as `4.6.0`, or `latest`. Default: the version the add-on ships with.
+
+  Available versions are listed on the [TeslaMate releases page](https://github.com/teslamate-org/teslamate/releases). Write them without the leading `v`.
+
+> [!WARNING]
+> **A newer TeslaMate migrates your database.** Back up the database before moving to a newer version ([how to][teslamate-backup]). Going back to an older version afterwards may not work; restore the backup instead. With `latest`, this happens on its own the first time the add-on starts after a release, including after a reboot of Home Assistant, so back up regularly or pin a version.
+
+How it works:
+
+- The version the add-on ships with is built in. Any other version is downloaded from the official `teslamate/teslamate` and `teslamate/grafana` images on Docker Hub the first time it is used, and kept in the add-on's data folder. The version in use and the one before it are kept.
+- `latest` is looked up on each start of the add-on. TeslaMate is not updated while it is running.
+- The Grafana dashboards imported are those of the version being started (with `grafana_import_dashboards` enabled). Newer dashboards may need a newer Grafana.
+- If the version does not exist, cannot be downloaded or does not run on this add-on, the log says why and the add-on starts another one: the version that ran last, otherwise the newest one it already has. Check the log after changing the version.
+- A TeslaMate release built on a newer operating system than this add-on is refused; update the add-on to use it. Versions older than `2.0.0` are untested.
+- The saved value stays when the add-on is updated, even if you never changed it. After an add-on update that ships a newer TeslaMate, you stay on the old version until you change this option.
+
 #### Database Options
 
 - `database_user`: The username used to connect to your PostgreSQL server.
@@ -189,7 +207,7 @@ This isn't much of a challenge for the seasoned sysadmin familiar with Docker, P
     You may need to use the file browser to locate the file. If you didn't change the path in step 7, the backup should be in `/root/`.
 
 11. Once the restore has completed, go to the TeslaMate add-on settings and update the database settings to point to your new database server.
-    The easiest approach is to use the steps in [Migrating to this version of the add-on][migrate-addon] further down in this file and change the `database_host` to the name of your new PostgreSQL server.
+    To do so, change `database_host` in the add-on configuration to the name of your new PostgreSQL server.
 
 12. Update the Grafana configuration by going to the Grafana add-on -> Open web UI -> Grafana logo in top left -> Connections -> Datasources, select the TeslaMate source and change the Host URL to your new PostgreSQL server and click "Save & test".
 
@@ -241,7 +259,6 @@ Follow this process:
 [grafana-addon]: https://github.com/hassio-addons/addon-grafana
 [grafana-datasource]: https://raw.githubusercontent.com/lildude/ha-addon-teslamate/main/imgs/grafana-postgres.png
 [migrate-psql]: #migrate-teslamate-to-a-different-postresql-server
-[migrate-addon]: https://github.com/lildude/ha-addon-teslamate/blob/main/README.md#migrating-to-this-version-of-the-add-on
 [mosquitto-docs]: https://github.com/home-assistant/addons/blob/master/mosquitto/DOCS.md
 [pgadmin4]: https://github.com/expaso/hassos-addons
 [samba-addon]: https://github.com/home-assistant/addons/blob/master/samba/DOCS.md

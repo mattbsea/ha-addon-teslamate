@@ -15,7 +15,7 @@ HOST=$(bashio::config 'grafana_host')
 PORT=$(bashio::config 'grafana_port')
 USER=$(bashio::config 'grafana_user')
 PASS=$(bashio::config 'grafana_pass')
-DASHBOARDS_DIRECTORY="/dashboards"
+DASHBOARDS_DIRECTORY="${TESLAMATE_DASHBOARDS:-/dashboards}"
 FOLDER_NAME=$(bashio::config 'grafana_folder_name')
 
 readonly HOST PORT USER PASS DASHBOARDS_DIRECTORY FOLDER_NAME
