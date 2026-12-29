@@ -1,9 +1,9 @@
 {
-  "name": "TeslaMate (version pin)",
-  "version": "2.11.0",
+  "name": "TeslaMate",
+  "version": "2.11.1",
   "slug": "teslamate",
   "description": "A self-hosted data logger for your Tesla.",
-  "url": "https://github.com/mattbsea/ha-addon-teslamate",
+  "url": "https://github.com/lildude/ha-addon-teslamate",
   "arch": [
     "aarch64",
     "amd64"
