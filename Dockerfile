@@ -51,12 +51,12 @@ COPY --from=grafana /dashboards /dashboards
 COPY --from=grafana /dashboards_internal /dashboards
 
 LABEL \
-    maintainer="mattbsea (https://github.com/mattbsea)" \
+    maintainer="Colin Seymour (https://github.com/lildude)" \
     org.opencontainers.image.authors="Colin Seymour (https://github.com/lildude)" \
     org.opencontainers.image.description="A self-hosted data logger for your Tesla." \
-    org.opencontainers.image.documentation="https://github.com/mattbsea/ha-addon-teslamate/blob/main/DOCS.md" \
+    org.opencontainers.image.documentation="https://github.com/lildude/ha-addon-teslamate/blob/main/DOCS.md" \
     org.opencontainers.image.licenses="MIT" \
-    org.opencontainers.image.source="https://github.com/mattbsea/ha-addon-teslamate/" \
+    org.opencontainers.image.source="https://github.com/lildude/ha-addon-teslamate/" \
     org.opencontainers.image.title="Home Assistant Add-on: TeslaMate"
 
 # S6-Overlay
